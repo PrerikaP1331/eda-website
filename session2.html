@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 2: NumPy - EDA Series</title>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Prism CSS (Syntax Highlighting) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <style>
+        /* Specific Table Styling for this page */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: var(--nav-bg);
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FIXED LOGOS -->
+    <img src="assets/images/nisb-logo.png" alt="NISB Logo" class="fixed-logo logo-left">
+    <img src="assets/images/cs-logo.png" alt="CS Logo" class="fixed-logo logo-right">
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-flex">
+            <a href="index.html" style="display: flex; align-items: center; gap: 8px;">
+                <i data-feather="arrow-left"></i> Back to Home
+            </a>
+            <button id="theme-toggle" class="theme-toggle-btn">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <!-- TITLE -->
+        <h1>Session 2: NumPy</h1>
+        <p style="font-size: 1.2rem; color: var(--text-muted);">
+            The foundation of scientific computing in Python.
+        </p>
+        
+        <div style="background: var(--code-bg); padding: 15px; border-left: 4px solid var(--accent-color); margin: 20px 0;">
+            <b>📚 Reference:</b> Always keep the <a href="https://numpy.org/doc/stable/" target="_blank">NumPy Documentation</a> open. It is the single best resource for understanding arguments and return values.
+        </div>
+
+        <hr style="margin: 2rem 0; border: 0; border-top: 1px solid var(--border-color);">
+
+        <!-- TOC -->
+        <div class="toc">
+            <h3>📌 In this session:</h3>
+            <ul>
+                <li><a href="#intro">1. Intro to NumPy</a></li>
+                <li><a href="#list-vs-array">2. Lists vs Arrays (Why NumPy?)</a></li>
+                <li><a href="#core-concepts">3. Core Concepts: Vectorization & Broadcasting</a></li>
+                <li><a href="#creation">4. Creating Arrays</a></li>
+                <li><a href="#indexing">5. Indexing & Slicing</a></li>
+                <li><a href="#manipulation">6. Array Manipulation</a></li>
+                <li><a href="#math">7. Math & Statistics</a></li>
+                <li><a href="#assignment">8. Assignment</a></li>
+            </ul>
+        </div>
+
+        <!-- 1. INTRO -->
+        <section id="intro">
+            <h2>1. Introduction</h2>
+            <p>
+                <b>NumPy</b> stands for <i>Numerical Python</i>. At its core is the <code>ndarray</code> (N-dimensional array) object, 
+                which encapsulates arrays of <b>homogeneous</b> data types (all elements must be the same type, e.g., all integers or all floats).
+            </p>
+        </section>
+
+        <!-- 2. LIST VS ARRAY -->
+        <section id="list-vs-array">
+            <h2>2. Python Lists vs NumPy Arrays</h2>
+            <p>
+                Why do we need NumPy when Python already has lists?
+            </p>
+            
+            <h3>A. Homogeneous Data</h3>
+            <p>
+                Standard Python lists are flexible (they can hold an integer, a string, and a boolean all at once). 
+                NumPy arrays are strict. This strictness allows for memory optimization.
+            </p>
+
+            <h3>B. Efficiency (The C Engine)</h3>
+            <p>
+                Python loops are slow. If you have two lists with 1 million numbers each and you want to add them element-by-element, 
+                Python has to check the data type of every single element one by one.
+            </p>
+            <p>
+                NumPy operations are executed by <b>precompiled C code</b>. It knows in advance that every element is a "float64", 
+                so it can process them in chunks, often 50x to 100x faster than pure Python.
+            </p>
+            
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python"># Install and Import
+# pip install numpy
+import numpy as np  # Universal standard alias</code></pre>
+            </div>
+        </section>
+
+        <!-- 3. CORE CONCEPTS -->
+        <section id="core-concepts">
+            <h2>3. Core Concepts: Vectorization & Broadcasting</h2>
+            
+            <h3>Vectorization</h3>
+            <p>
+                Vectorization describes the <b>absence of explicit looping</b>. You write code that looks like math formulas, 
+                and NumPy handles the loop in C.
+            </p>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><b>Simplicity</b></td>
+                    <td>Fewer lines of code = fewer bugs.</td>
+                </tr>
+                <tr>
+                    <td><b>Math Notation</b></td>
+                    <td>Write <code>c = a * b</code> instead of writing a <code>for</code> loop.</td>
+                </tr>
+            </table>
+
+            <h3>Broadcasting</h3>
+            <p>
+                Broadcasting is the rule set that allows NumPy to perform operations on arrays of <b>different shapes</b>.
+                For example, adding a scalar (single number) to a matrix. NumPy "stretches" the scalar to match the matrix shape implicitly.
+            </p>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python"># Broadcasting Example
+a = np.array([1, 2, 3])
+b = 5
+
+# b is "broadcasted" to be [5, 5, 5] internally
+print(a + b) 
+# Output: [6 7 8]</code></pre>
+            </div>
+        </section>
+
+        <!-- 4. CREATING ARRAYS -->
+        <section id="creation">
+            <h2>4. Creating N-Dimensional Arrays</h2>
+            
+            <h3>Basic Creation</h3>
+            <table>
+                <tr>
+                    <th>Method</th>
+                    <th>Code Example</th>
+                </tr>
+                <tr>
+                    <td><code>np.array()</code></td>
+                    <td><code>np.array([1, 2, 3])</code></td>
+                </tr>
+                <tr>
+                    <td><code>np.zeros()</code></td>
+                    <td><code>np.zeros((2, 3))</code></td>
+                </tr>
+                <tr>
+                    <td><code>np.ones()</code></td>
+                    <td><code>np.ones(6)</code></td>
+                </tr>
+                <tr>
+                    <td><code>np.empty()</code></td>
+                    <td><code>np.empty(3)</code> (Fastest, uninitialized garbage values)</td>
+                </tr>
+            </table>
+
+            <h3>Ranges & Random</h3>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python"># Range: Start, Stop (exclusive), Step
+a = np.arange(2, 10, 2)  # [2, 4, 6, 8]
+
+# Linspace: Start, Stop, Number of items
+b = np.linspace(0, 10, 5) # [0.  2.5 5.  7.5 10. ]
+
+# Random Integers
+rng = np.random.default_rng()
+r = rng.integers(low=0, high=10, size=(3,3))</code></pre>
+            </div>
+        </section>
+
+        <!-- 5. INDEXING -->
+        <section id="indexing">
+            <h2>5. Indexing & Slicing</h2>
+            <p>NumPy uses 0-based indexing, just like Python lists.</p>
+            
+            <h3>Boolean Indexing (Filtering)</h3>
+            <p>This is a superpower. You can filter data without loops.</p>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python">a = np.array([10, 20, 30, 40, 50])
+
+# Get all values greater than 25
+print(a[a > 25])  
+# Output: [30 40 50]
+
+# Find INDICES where condition is true
+print(np.nonzero(a > 25))
+# Output: (array([2, 3, 4]),)</code></pre>
+            </div>
+        </section>
+
+        <!-- 6. MANIPULATION -->
+        <section id="manipulation">
+            <h2>6. Array Manipulation</h2>
+            
+            <h3>Reshaping</h3>
+            <p>Changing the shape without changing the data. Total elements must remain constant.</p>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python">a = np.arange(6) # [0, 1, 2, 3, 4, 5]
+b = a.reshape(2, 3)
+# [[0, 1, 2],
+#  [3, 4, 5]]</code></pre>
+            </div>
+
+            <h3>Flattening</h3>
+            <p>Converting a matrix back to a 1D array.</p>
+            <ul>
+                <li><code>.flatten()</code>: Returns a <b>Deep Copy</b> (safer, slower).</li>
+                <li><code>.ravel()</code>: Returns a <b>View</b> (faster, modifies original if changed).</li>
+            </ul>
+        </section>
+
+        <!-- 7. MATH & STATS -->
+        <section id="math">
+            <h2>7. Math & Statistics</h2>
+            <p>NumPy includes optimized statistical functions.</p>
+            
+            <table>
+                <tr>
+                    <th>Function</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>np.sum()</code></td>
+                    <td>Sum of elements (can specify <code>axis=0</code> for cols, <code>axis=1</code> for rows)</td>
+                </tr>
+                <tr>
+                    <td><code>np.mean()</code></td>
+                    <td>Average value</td>
+                </tr>
+                <tr>
+                    <td><code>np.std()</code></td>
+                    <td>Standard Deviation</td>
+                </tr>
+                <tr>
+                    <td><code>np.prod()</code></td>
+                    <td>Product of elements</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- 8. ASSIGNMENT -->
+        <section id="assignment">
+            <div class="assignment-box">
+                <h3>📝 Assignment: The Weather Dataset</h3>
+                <p>
+                    Imagine you have a NumPy array representing the temperature (in Celsius) recorded every hour for 5 days.
+                    <br>
+                    <code>temps = np.random.randint(15, 35, size=(5, 24))</code>
+                </p>
+                <p><b>Tasks:</b></p>
+                <ol>
+                    <li>Calculate the <b>daily average</b> temperature (Mean of each row).</li>
+                    <li>Find the <b>maximum temperature</b> recorded across the entire 5 days.</li>
+                    <li>Identify the <b>days</b> (row indices) where the temperature exceeded 34 degrees at any hour.</li>
+                </ol>
+
+                <button id="btn-sol2" class="toggle-sol-btn" onclick="toggleSolution('sol2')">Show Solution</button>
+                
+                <div id="sol2" class="solution">
+                    <p><b>Solution Code:</b></p>
+                    <div class="code-container">
+                        <pre><code class="language-python">import numpy as np
+
+# 0. Generate Data
+rng = np.random.default_rng(seed=42)
+temps = rng.integers(15, 35, size=(5, 24))
+
+# 1. Daily Average (axis=1 means calculate across columns/hours)
+daily_means = np.mean(temps, axis=1)
+print("Daily Averages:", daily_means)
+
+# 2. Max Temperature (no axis = global max)
+max_temp = np.max(temps)
+print("Max Temp:", max_temp)
+
+# 3. Days with Temp > 34
+# np.any checks if AT LEAST one value in the row meets condition
+high_heat_days = np.any(temps > 33, axis=1)
+print("Days with extreme heat:", np.nonzero(high_heat_days))</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+                <a href="session1.html" class="next-btn">
+                    <i data-feather="arrow-left"></i> Previous: Session 1
+                </a>
+                <a href="session3.html" class="next-btn">
+                    Next: Session 3 (Pandas) <i data-feather="arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>

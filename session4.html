@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 4: Matplotlib - EDA Series</title>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Prism CSS (Syntax Highlighting) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+        /* Specific Table Styling for this page */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 20px 0;
+            font-size: 0.95rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow-sm);
+        }
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+        th {
+            background-color: var(--nav-bg);
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        tr:last-child td { border-bottom: none; }
+        
+        /* Assignment Box Input Styling */
+        .quiz-input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: monospace;
+            background: rgba(255,255,255,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FIXED LOGOS -->
+    <img src="assets/images/nisb-logo.png" alt="NISB Logo" class="fixed-logo logo-left">
+    <img src="assets/images/cs-logo.png" alt="CS Logo" class="fixed-logo logo-right">
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-flex">
+            <a href="index.html" style="display: flex; align-items: center; gap: 8px;">
+                <i data-feather="arrow-left"></i> Back to Home
+            </a>
+            <button id="theme-toggle" class="theme-toggle-btn">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <!-- TITLE -->
+        <h1>Session 4: Visualization with Matplotlib</h1>
+        <p style="font-size: 1.2rem; color: var(--text-muted);">
+            From basic 2D plots to complex 3D surfaces.
+        </p>
+
+        <div style="background: var(--code-bg); padding: 15px; border-left: 4px solid var(--accent-color); margin: 20px 0; border-radius: 4px;">
+            <b>📚 Reference:</b> Matplotlib is a highly customizable library. Almost all good tools have awesome documentation. You should refer to the <a href="https://matplotlib.org/stable/users/index.html" target="_blank">Matplotlib Documentation</a> at any time whatever is needed to quickly sort things out.
+        </div>
+
+        <hr style="margin: 2rem 0; border: 0; border-top: 1px solid var(--border-color);">
+
+        <!-- TOC -->
+        <div class="toc">
+            <h3>📌 In this session:</h3>
+            <ul>
+                <li><a href="#intro">1. Introduction: Visualization & Statistics</a></li>
+                <li><a href="#install">2. Matplotlib Installation & Setup</a></li>
+                <li><a href="#basic">3. Basic Plotting & Structure</a></li>
+                <li><a href="#custom">4. Customizing Plots (Styling)</a></li>
+                <li><a href="#legend">5. Multiple Plots & Legend</a></li>
+                <li><a href="#export">6. Exporting Plots & Resolution</a></li>
+                <li><a href="#subplots">7. Axes, Figures & Subplots</a></li>
+                <li><a href="#types">8. Different Plot Types (Detailed)</a></li>
+                <li><a href="#reading">9. Additional Reading Material</a></li>
+                <li><a href="#assignment">10. Assignment (Titanic Visualization)</a></li>
+            </ul>
+        </div>
+
+        <!-- 1. INTRO -->
+        <section id="intro">
+            <h2>1. Introduction: Visualization and Statistics</h2>
+            <p>
+                Data science, including AIML (AI/Machine Learning), is all about data, and often the data we have is very complex and hard to understand. 
+                Being able to <b>visualize the data</b> becomes very helpful in such cases.
+            </p>
+            <p>
+                When data is visualized in different forms, plots, or graphs, we are able to <b>understand it better</b> and are able to <b>spot any patterns, trends, or outliers</b>.
+            </p>
+
+            <h3>Example of Visualization Necessity</h3>
+            <p>
+                A bunch of values makes very little sense, but when the same thing is visualized, it makes a lot more sense. 
+                Visualization is crucial for analyzing <b>statistical distributions</b>.
+            </p>
+
+            <h3>Straight Line Example (Linear Regression Context)</h3>
+            <p>
+                Matplotlib can be used to plot <b>functional data</b>, such as <code>y = 2x</code> or any straight line following the formula <code>y = mx + c</code>. 
+                This simple plot, connecting points into a straight line, is a fundamental visual concept often used in topics like linear regression.
+            </p>
+            <p>
+                <a href="https://www.desmos.com/calculator" target="_blank" class="next-btn" style="padding: 5px 10px; font-size: 0.9rem;">
+                    <i data-feather="external-link"></i> Open Desmos Calculator
+                </a>
+            </p>
+        </section>
+
+        <!-- 2. INSTALLATION -->
+        <section id="install">
+            <h2>2. Matplotlib Installation and Setup</h2>
+            <p>Matplotlib is one of the most common Python libraries used for data visualization.</p>
+            
+            <h3>Installation and Import</h3>
+            <ol>
+                <li><b>Installation:</b> Matplotlib can be installed using <code>pip install matplotlib</code>.</li>
+                <li><b>Importing:</b> The standard way to import the <code>pyplot</code> module is:</li>
+            </ol>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python">import matplotlib.pyplot as plt
+# PLT is the usual alias used everywhere</code></pre>
+            </div>
+        </section>
+
+        <!-- 3. BASIC PLOTTING -->
+        <section id="basic">
+            <h2>3. Basic Plotting and Structure</h2>
+            
+            <h3>3.1 Basic Plot (`plt.plot()`)</h3>
+            <p>The <code>plt.plot()</code> function is used for generating simple line and curved plots.</p>
+            <table>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Code</th>
+                    <th>Explanation</th>
+                </tr>
+                <tr>
+                    <td><b>Only Y values</b></td>
+                    <td><code>plt.plot()</code></td>
+                    <td>By <b>default</b>, the X values are taken as <b>0, 1, 2, 3</b>. The X vector has the same length as Y but starts with zero.</td>
+                </tr>
+                <tr>
+                    <td><b>X and Y values</b></td>
+                    <td><code>plt.plot(x, y)</code></td>
+                    <td>Plots arrays of X and Y values. The data is usually provided in variables (e.g., imported datasets).</td>
+                </tr>
+            </table>
+
+            <h3>3.2 Adding Titles, Labels, and Ticks</h3>
+            <p>These functions make the graph more sensible by providing context.</p>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Function</th>
+                    <th>Code Example</th>
+                </tr>
+                <tr>
+                    <td><b>Title</b></td>
+                    <td><code>plt.title()</code></td>
+                    <td><code>plt.title('Marks corresponding to number of hours studied')</code></td>
+                </tr>
+                <tr>
+                    <td><b>X Label</b></td>
+                    <td><code>plt.xlabel()</code></td>
+                    <td><code>plt.xlabel('Number of Hours Studied')</code></td>
+                </tr>
+                <tr>
+                    <td><b>Y Label</b></td>
+                    <td><code>plt.ylabel()</code></td>
+                    <td><code>plt.ylabel('Marks')</code></td>
+                </tr>
+                <tr>
+                    <td><b>X Ticks</b></td>
+                    <td><code>plt.xticks()</code></td>
+                    <td><code>plt.xticks()</code> (Explicitly mentions only the desired numbers)</td>
+                </tr>
+                <tr>
+                    <td><b>Y Ticks</b></td>
+                    <td><code>plt.yticks()</code></td>
+                    <td><code>plt.yticks()</code></td>
+                </tr>
+            </table>
+
+            <h3>3.3 Displaying the Plot (`plt.show()`)</h3>
+            <p>
+                Use <code>plt.show()</code> to render the graph. This command is necessary, especially when running in environments like VS Code, 
+                and it prevents seeing extra lines (output metadata) in environments like Jupyter Notebook.
+            </p>
+            <div class="code-container">
+                <pre><code class="language-python">plt.show()</code></pre>
+            </div>
+        </section>
+
+        <!-- 4. CUSTOMIZING -->
+        <section id="custom">
+            <h2>4. Customizing Plots (Styling)</h2>
+            <p>Matplotlib is highly customizable, allowing control over the appearance of lines and points.</p>
+            
+            <h3>4.1 Color, Marker, and Line Style</h3>
+            <p>These customizations are passed as arguments within the <code>plt.plot()</code> or <code>plt.scatter()</code> functions.</p>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Description & Examples</th>
+                </tr>
+                <tr>
+                    <td><b>Color</b></td>
+                    <td>Can be defined by single letters (e.g., <code>'r'</code> for red, <code>'b'</code> for blue, <code>'m'</code> for magenta), full color names (<code>'green'</code>, <code>'black'</code>), or <b>Hex values</b>.</td>
+                </tr>
+                <tr>
+                    <td><b>Marker</b></td>
+                    <td>The symbol used to mark data points. Examples include <code>'*'</code> (asterisk), <code>'o'</code> (circle), <code>'P'</code> (Pentagon), <code>'D'</code> (Diamond), or <code>'|'</code> (pipe operator).</td>
+                </tr>
+                <tr>
+                    <td><b>Line Style</b></td>
+                    <td>Defines the pattern of the line connecting points. Examples include <code>linestyle='--'</code> (dashed line), <code>linestyle=':'</code> (dotted line), or a simple dash <code>'-'</code> (solid line).</td>
+                </tr>
+            </table>
+
+            <h3>4.2 Line Width and Marker Size</h3>
+            <ul>
+                <li><b>Line Width:</b> Set using <code>linewidth=N</code> (e.g., <code>linewidth=5</code>).</li>
+                <li><b>Marker Size:</b> Set using <code>markersize=N</code> (e.g., <code>markersize=10</code>).</li>
+            </ul>
+
+            <h3>4.3 Shorthand Notation (Format Strings)</h3>
+            <p>
+                Matplotlib allows using a <b>shorthand notation</b> (or format string) which is <b>positional</b>. 
+                This combines color, marker, and line style into a single string argument.
+            </p>
+            <p>Example: <code>plt.plot(x, y, 'r*--')</code> means <b>R</b>ed color, <b>*</b> marker, <b>--</b> (dashed) line style.</p>
+
+            <h3>4.4 Customizing Text (Titles and Labels)</h3>
+            <p>Text elements can be styled using a <b>font dictionary</b>.</p>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python">plt.title(
+    "Title of the Graph", 
+    fontdict={
+        'fontname': 'Times New Roman',  # Specify font type
+        'fontweight': 20,              # Boldness/thickness of the font
+        'fontsize': 20,                # Size of the font
+        'color': 'blue'                # Color of the text
+    }
+)</code></pre>
+            </div>
+
+            <h3>4.5 Adding Grids</h3>
+            <p>To add a grid to the background of your plot, use <code>plt.grid()</code>.</p>
+            <div class="code-container">
+                <pre><code class="language-python">plt.grid(True)</code></pre>
+            </div>
+        </section>
+
+        <!-- 5. LEGEND -->
+        <section id="legend">
+            <h2>5. Handling Multiple Plots in One Figure (Legend)</h2>
+            <p>To visualize multiple datasets (e.g., ML Marks vs. DSA Marks) together in the same plot, call <code>plt.plot()</code> for each dataset before calling <code>plt.show()</code>.</p>
+            
+            <ol>
+                <li><b>Labeling Plots:</b> Provide a <code>label</code> argument inside each plot call.</li>
+                <li><b>Displaying the Legend:</b> Use <code>plt.legend()</code> to show which plot indicates what.</li>
+            </ol>
+
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python">plt.plot(X, DSA_Marks, label='DSA Marks')
+plt.plot(X, ML_Marks, label='ML Marks')
+
+plt.legend(loc='upper right') # Location can be customized</code></pre>
+            </div>
+        </section>
+
+        <!-- 6. EXPORTING -->
+        <section id="export">
+            <h2>6. Exporting Plots and Resolution (DPI)</h2>
+            <p>You can save your plots in various formats like PNG, SVG, PDF, or JPEG.</p>
+            
+            <ul>
+                <li><b>Saving the Figure:</b> Use <code>plt.savefig('marks.png')</code>.</li>
+                <li><b>Order Matters:</b> You should be <b>saving the figure before <code>plt.show()</code></b>. Once <code>plt.show()</code> renders something, it clears the current figure.</li>
+            </ul>
+
+            <h3>Controlling Resolution (DPI)</h3>
+            <p>The resolution of the exported image is controlled using the <b>DPI (dots per inch)</b> parameter.</p>
+            <ul>
+                <li><b>Low Resolution:</b> Low DPI (e.g., 10) results in a very low-resolution, lightweight image.</li>
+                <li><b>High Resolution:</b> High DPI (e.g., 1000) results in a high-resolution, better-quality image.</li>
+                <li><b>Transparency:</b> You can set the background to be transparent using <code>transparent=True</code>.</li>
+            </ul>
+
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python">plt.savefig('marks.png', dpi=1000, transparent=True)</code></pre>
+            </div>
+        </section>
+
+        <!-- 7. SUBPLOTS -->
+        <section id="subplots">
+            <h2>7. Axes, Figures, and Subplots</h2>
+            
+            <h3>Core Concepts: Figure and Axes</h3>
+            <ul>
+                <li><b>Figure:</b> The entire container/window that holds all the visualization elements.</li>
+                <li><b>Axes (Axis):</b> Every single region where data visualization occurs is an Axis. Every figure has one or more axes.</li>
+            </ul>
+
+            <h3>7.1 Plots in Separate Figures</h3>
+            <p>If you want plots to be saved and viewed as completely separate entities, create a new figure for each plot.</p>
+            <div class="code-container">
+                <pre><code class="language-python">plt.figure() # Creates first figure
+plt.plot(T, T)
+plt.show()
+
+plt.figure() # Creates second figure
+plt.plot(T, T**2)
+plt.show()</code></pre>
+            </div>
+
+            <h3>7.2 Subplots in the Same Figure (`plt.subplot()`)</h3>
+            <p>To place multiple plots (axes) within a single figure, you use <code>plt.subplot()</code>. This command requires three inputs: rows, columns, and index.</p>
+            <div class="code-container">
+                <pre><code class="language-python"># Horizontal Arrangement (1 Row, 3 Columns)
+plt.subplot(1, 3, 1) # First plot
+plt.plot(X, Y1)
+# ...
+plt.subplot(1, 3, 3) # Third plot
+plt.plot(X, Y3)</code></pre>
+            </div>
+
+            <h3>7.3 Advanced Subplot Generation (`plt.subplots()`)</h3>
+            <p>For more complex layouts, especially when iterating over axes, use <code>plt.subplots()</code>.</p>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python">fig, ax = plt.subplots(nrows=2, ncols=3) 
+# Creates one figure with 6 axes (2 rows, 3 columns)
+
+# Accessing the axis at row 0, column 0
+ax[0, 0].plot(X, np.sin(X)) 
+ax[0, 0].set_title('Sine Function')</code></pre>
+            </div>
+
+            <h3>7.4 Handling Spacing (`plt.tight_layout()`)</h3>
+            <p>The function <code>plt.tight_layout()</code> helps address padding issues between subplots.</p>
+        </section>
+
+        <!-- 8. PLOT TYPES -->
+        <section id="types">
+            <h2>8. Different Plot Types</h2>
+
+            <h3>1. Scatter Plot</h3>
+            <p>
+                Scatter plots are used for visualizing <b>pairwise data</b>. You are <b>not going to connect those points</b>; instead, you are simply marking them. 
+                Crucial for observing the density of data points.
+            </p>
+            <table>
+                <tr>
+                    <th>Detail</th>
+                    <th>Description & Usage</th>
+                    <th>Code Example Parameters</th>
+                </tr>
+                <tr>
+                    <td><b>Basic Function</b></td>
+                    <td><code>plt.scatter(X, Y)</code>.</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><b>Marker</b></td>
+                    <td>Defines the shape of the data points (*, +, P, H, D).</td>
+                    <td><code>marker='D'</code></td>
+                </tr>
+                <tr>
+                    <td><b>Size</b></td>
+                    <td>The size (<code>s</code>) of each individual point.</td>
+                    <td><code>s=50</code></td>
+                </tr>
+                <tr>
+                    <td><b>Edge Color</b></td>
+                    <td>Specifies the color of the boundary of the marker.</td>
+                    <td><code>edgecolor='black'</code></td>
+                </tr>
+                <tr>
+                    <td><b>Transparency (Alpha)</b></td>
+                    <td>Controls opacity (0 to 1). Useful when plotting a large number of overlapping points.</td>
+                    <td><code>alpha=0.5</code></td>
+                </tr>
+            </table>
+
+            <h3>2. Bar Plot</h3>
+            <p>Specifically used for <b>categorical data</b>. Shows corresponding values (height) for different categories.</p>
+            <table>
+                <tr>
+                    <th>Detail</th>
+                    <th>Description & Usage</th>
+                    <th>Code Example Parameters</th>
+                </tr>
+                <tr>
+                    <td><b>Basic Function</b></td>
+                    <td><code>plt.bar(X, height)</code>.</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><b>Width</b></td>
+                    <td>Defines the width of the bars.</td>
+                    <td><code>width=0.5</code></td>
+                </tr>
+                <tr>
+                    <td><b>Alignment</b></td>
+                    <td><code>center</code> (default) or <code>edge</code>.</td>
+                    <td><code>align='edge'</code></td>
+                </tr>
+                <tr>
+                    <td><b>Color</b></td>
+                    <td>Defines the fill color.</td>
+                    <td><code>color='red'</code></td>
+                </tr>
+                <tr>
+                    <td><b>Hatch</b></td>
+                    <td>Adds a pattern inside the bar (e.g., //).</td>
+                    <td><code>hatch='//'</code></td>
+                </tr>
+            </table>
+
+            <h3>3. Histogram</h3>
+            <p>Essential for visualizing <b>statistical distributions</b> (frequency) where the X-axis is <b>continuous</b>.</p>
+            <table>
+                <tr>
+                    <th>Detail</th>
+                    <th>Description & Usage</th>
+                    <th>Code Example Parameters</th>
+                </tr>
+                <tr>
+                    <td><b>Core Distinction</b></td>
+                    <td>Typically <b>no spaces</b> between the bars for continuous distributions.</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><b>Bins</b></td>
+                    <td>Each bar is a bin. Range = (Max - Min) / Bins.</td>
+                    <td><code>bins=5</code></td>
+                </tr>
+                <tr>
+                    <td><b>Density</b></td>
+                    <td>Normalizes frequency (Total area = 1).</td>
+                    <td><code>density=True</code></td>
+                </tr>
+                <tr>
+                    <td><b>Cumulative</b></td>
+                    <td>Each bin adds up the value from the previous bin.</td>
+                    <td><code>cumulative=True</code></td>
+                </tr>
+                <tr>
+                    <td><b>Orientation</b></td>
+                    <td>Allows horizontal display.</td>
+                    <td><code>orientation='horizontal'</code></td>
+                </tr>
+            </table>
+
+            <h3>4. Pie Plot</h3>
+            <p>Used to show the <b>proportion or percentage</b> of different categories relative to a whole.</p>
+            <table>
+                <tr>
+                    <th>Detail</th>
+                    <th>Description & Usage</th>
+                    <th>Code Example Parameters</th>
+                </tr>
+                <tr>
+                    <td><b>Basic Function</b></td>
+                    <td><code>plt.pie(values)</code>. Labels provided separately.</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><b>Shadow</b></td>
+                    <td>Adds a slight shadow effect.</td>
+                    <td><code>shadow=True</code></td>
+                </tr>
+                <tr>
+                    <td><b>Explode</b></td>
+                    <td>Makes a slice <b>stand out</b> by pushing it out.</td>
+                    <td><code>explode=[0.2, 0, 0, 0, 0]</code></td>
+                </tr>
+                <tr>
+                    <td><b>Auto Percentage</b></td>
+                    <td>Displays percentage on each slice.</td>
+                    <td><code>autopct='%.2f%%'</code></td>
+                </tr>
+            </table>
+
+            <h3>5. 3D Scatter & Curve Plots</h3>
+            <p>For all 3D plots, you must first define the axes: <code>ax = plt.axes(projection='3d')</code>.</p>
+            <table>
+                <tr>
+                    <th>Plot Type</th>
+                    <th>Usage and Function Call</th>
+                    <th>Key Details</th>
+                </tr>
+                <tr>
+                    <td><b>3D Scatter Plot</b></td>
+                    <td>Plots individual data points in three dimensions (X, Y, Z).</td>
+                    <td><b>Function:</b> <code>ax.scatter(X, Y, Z)</code>.</td>
+                </tr>
+                <tr>
+                    <td><b>3D Curve Plot</b></td>
+                    <td>Plots lines or curves in three dimensions.</td>
+                    <td><b>Function:</b> <code>ax.plot(X, Y, Z)</code>.</td>
+                </tr>
+            </table>
+
+            <h3>6. 3D Bar Plot</h3>
+            <table>
+                <tr>
+                    <th>Detail</th>
+                    <th>Description & Usage</th>
+                    <th>Function Call & Parameters</th>
+                </tr>
+                <tr>
+                    <td><b>Basic Function</b></td>
+                    <td><code>ax.bar3d()</code>. Requires six mandatory values.</td>
+                    <td><code>ax.bar3d(X, Y, Z, DX, DY, DZ)</code></td>
+                </tr>
+                <tr>
+                    <td><b>Anchor Points</b></td>
+                    <td>Defines the <b>placement</b>. Z-value is often 0.</td>
+                    <td><b>X, Y:</b> Coordinates. <b>Z:</b> Zeros.</td>
+                </tr>
+                <tr>
+                    <td><b>Dimensions</b></td>
+                    <td>Width (DX), Depth (DY), Height (DZ).</td>
+                    <td><b>DX, DY:</b> Fixed. <b>DZ:</b> Heights.</td>
+                </tr>
+            </table>
+
+            <h3>7. 3D Plot Surface</h3>
+            <p>Visualizes a <b>2D surface based on a function</b>, typically <code>Z = f(X, Y)</code>.</p>
+            <table>
+                <tr>
+                    <th>Detail</th>
+                    <th>Description & Usage</th>
+                    <th>Code Example Parameters</th>
+                </tr>
+                <tr>
+                    <td><b>Basic Function</b></td>
+                    <td><code>ax.plot_surface(X, Y, Z)</code>.</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><b>Meshgrid</b></td>
+                    <td>Converts 1D arrays into a <b>2D plane</b>. Critical step.</td>
+                    <td><code>X_grid, Y_grid = np.meshgrid(X, Y)</code></td>
+                </tr>
+                <tr>
+                    <td><b>Color Mapping</b></td>
+                    <td>Styles the surface with schemes like plasma or magma.</td>
+                    <td><code>cmap='plasma'</code></td>
+                </tr>
+            </table>
+
+            <div style="background: var(--nav-bg); padding: 15px; border-radius: 8px; margin-top: 20px;">
+                <p><b>Analogy:</b><br>
+                Visualizing data is like setting a stage. A <b>Line Plot</b> is a script telling actors where to walk. A <b>Scatter Plot</b> marks where props stand. A <b>Bar Plot</b> arranges pedestals. A <b>Histogram</b> sorts those pedestals by height. <b>3D Plots</b> transform the stage into a volumetric space.</p>
+            </div>
+        </section>
+
+        <!-- 9. ADDITIONAL READING -->
+        <section id="reading">
+            <h2>9. Additional Reading Material</h2>
+            <p>The following plot types are also possible in Matplotlib and are useful for advanced visualization:</p>
+            <ul>
+                <li><b>Stems</b></li>
+                <li><b>Box Plots</b> (Very common statistical distribution plot)</li>
+                <li><b>Gridded Data</b> (Coordinate Grids)</li>
+            </ul>
+        </section>
+
+        <!-- 10. ASSIGNMENT -->
+        <section id="assignment">
+            <div class="assignment-box">
+                <h3>📝 Assignment: Visualizing Titanic Data</h3>
+                <p>
+                    Let's visualize the Titanic dataset. If you haven't downloaded it yet:
+                    <br>
+                    <a href="https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv" download class="next-btn" style="padding: 5px 10px; font-size: 0.8rem; margin-top: 10px; display: inline-block;">
+                        <i data-feather="download"></i> Download titanic.csv
+                    </a>
+                </p>
+
+                <p><b>Your Tasks:</b> Write Python code using Matplotlib to create the following visualizations.</p>
+                
+                <!-- Q1 -->
+                <div class="quiz-item">
+                    <label><b>1. Histogram of Ages:</b> Create a histogram of passenger ages to see the distribution. Use 20 bins. Is the population mostly young or old?</label>
+                    <textarea class="quiz-input" rows="2" placeholder="Write your observation here..."></textarea>
+                </div>
+
+                <!-- Q2 -->
+                <div class="quiz-item">
+                    <label><b>2. Bar Plot of Survival:</b> Create a Bar Plot showing the count of Survivors (1) vs Non-Survivors (0).</label>
+                    <textarea class="quiz-input" rows="2" placeholder="How many survived?"></textarea>
+                </div>
+
+                <!-- Q3 -->
+                <div class="quiz-item">
+                    <label><b>3. Scatter Plot (Age vs Fare):</b> Plot Age on X-axis and Fare on Y-axis. Do you see any pattern between age and ticket price?</label>
+                    <textarea class="quiz-input" rows="2" placeholder="Observations..."></textarea>
+                </div>
+
+                <button id="btn-sol4" class="toggle-sol-btn" onclick="toggleSolution('sol4')">Show Solution Code</button>
+                
+                <div id="sol4" class="solution">
+                    <p><b>Solution Code:</b></p>
+                    <div class="code-container">
+                        <pre><code class="language-python">import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load Data
+df = pd.read_csv('titanic.csv')
+
+# 1. Histogram of Ages
+plt.figure(figsize=(8, 4))
+plt.hist(df['Age'].dropna(), bins=20, color='skyblue', edgecolor='black')
+plt.title('Distribution of Passenger Ages')
+plt.xlabel('Age')
+plt.ylabel('Frequency')
+plt.show()
+
+# 2. Bar Plot of Survival
+survived_counts = df['Survived'].value_counts()
+plt.figure(figsize=(6, 4))
+plt.bar(['Died', 'Survived'], survived_counts, color=['red', 'green'])
+plt.title('Survival Count')
+plt.ylabel('Count')
+plt.show()
+
+# 3. Scatter Plot (Age vs Fare)
+plt.figure(figsize=(8, 6))
+plt.scatter(df['Age'], df['Fare'], alpha=0.5, c='purple', edgecolors='black')
+plt.title('Age vs Fare')
+plt.xlabel('Age')
+plt.ylabel('Fare')
+plt.grid(True)
+plt.show()</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+                <a href="session3.html" class="next-btn">
+                    <i data-feather="arrow-left"></i> Previous: Session 3
+                </a>
+                <a href="session5.html" class="next-btn">
+                    Next: Session 5 (ML Theory) <i data-feather="arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 1: Data Basics - EDA Series</title>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Prism CSS (Syntax Highlighting) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 20px 0;
+            font-size: 0.95rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow-sm);
+        }
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+        th {
+            background-color: var(--nav-bg);
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        tr:last-child td { border-bottom: none; }
+        
+        /* Assignment Box Input Styling */
+        .quiz-input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: monospace;
+            background: rgba(255,255,255,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FIXED LOGOS -->
+    <img src="assets/images/nisb-logo.png" alt="NISB Logo" class="fixed-logo logo-left">
+    <img src="assets/images/cs-logo.png" alt="CS Logo" class="fixed-logo logo-right">
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-flex">
+            <a href="index.html" style="display: flex; align-items: center; gap: 8px;">
+                <i data-feather="arrow-left"></i> Back to Home
+            </a>
+            <button id="theme-toggle" class="theme-toggle-btn">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <!-- TITLE -->
+        <h1>Session 1: Introduction to Data Science</h1>
+        <p style="font-size: 1.2rem; color: var(--text-muted);">
+            Understanding raw data, storage formats, and the Python environment.
+        </p>
+
+        <div style="background: var(--code-bg); padding: 15px; border-left: 4px solid var(--accent-color); margin: 20px 0; border-radius: 4px;">
+            <b>📚 Reference:</b> This session covers the foundational concepts of data storage and the tools we use to analyze it.
+        </div>
+
+        <hr style="margin: 2rem 0; border: 0; border-top: 1px solid var(--border-color);">
+
+        <!-- TOC -->
+        <div class="toc">
+            <h3>📌 In this session:</h3>
+            <ul>
+                <li><a href="#data-def">1. What Is Data?</a></li>
+                <li><a href="#formats">2. Common Data Storage Formats</a></li>
+                <li><a href="#datasets">3. Introduction to Datasets</a></li>
+                <li><a href="#platforms">4. Platforms: Jupyter & Google Colab</a></li>
+                <li><a href="#download">5. Downloading Datasets in Colab</a></li>
+                <li><a href="#libraries">6. Core Python Libraries</a></li>
+                <li><a href="#colab-ui">7. Google Colab Interface Overview</a></li>
+                <li><a href="#assignment">8. Exercises / Assignments</a></li>
+            </ul>
+        </div>
+
+        <!-- 1. WHAT IS DATA -->
+        <section id="data-def">
+            <h2>1. What Is Data?</h2>
+            
+            <h3>1.1 Definition and Purpose</h3>
+            <p>
+                Data is the <b>raw form of information</b>, a collection of facts, figures, symbols, or observations. 
+                By itself, data may appear meaningless, but when processed, it transforms into <b>valuable insights</b>.
+            </p>
+
+            <h3>1.2 Types of Data</h3>
+            <table>
+                <tr>
+                    <th>Data Type</th>
+                    <th>Characteristics</th>
+                    <th>Examples</th>
+                </tr>
+                <tr>
+                    <td><b>Quantitative</b></td>
+                    <td>Measurable, numeric. Discrete or Continuous.</td>
+                    <td>Age, Temperature, Sales Revenue.</td>
+                </tr>
+                <tr>
+                    <td><b>Qualitative</b></td>
+                    <td>Descriptive, non-numeric. Opinions or categories.</td>
+                    <td>Feedback ("Good", "Bad"), Colors.</td>
+                </tr>
+                <tr>
+                    <td><b>Structured</b></td>
+                    <td>Organized (Rows/Columns). Easily searchable.</td>
+                    <td>Bank transactions, Excel sheets.</td>
+                </tr>
+                <tr>
+                    <td><b>Unstructured</b></td>
+                    <td>Raw, no format. Requires AI/CV to process.</td>
+                    <td>Images, Videos, PDFs, Emails.</td>
+                </tr>
+                <tr>
+                    <td><b>Semi-Structured</b></td>
+                    <td>Contains tags/markers (loose structure).</td>
+                    <td>JSON files, XML, NoSQL logs.</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- 2. STORAGE FORMATS -->
+        <section id="formats">
+            <h2>2. Common Data Storage Formats</h2>
+
+            <h3>2.1 CSV (Comma Separated Values)</h3>
+            <p>A <b>plain text format</b> where lines represent rows and values are separated by commas.</p>
+            <ul>
+                <li><b>History & RFC 4180:</b> Emerged in the 1970s, formalized in 2005 via <b>RFC 4180</b>. Standardized the rules (commas separate fields, quotes for special characters).</li>
+                <li><b>Why used?</b> Simple, lightweight, platform-independent. The <i>de facto</i> standard for tabular ML data.</li>
+            </ul>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-csv">StudentID,Name,Age,Major
+101,Alice Johnson,20,Computer Science
+102,Bob Smith,21,Mechanical Engineering</code></pre>
+            </div>
+
+            <h3>2.2 JSON (JavaScript Object Notation)</h3>
+            <p>Lightweight, text-based format representing data as <b>key-value pairs</b>. Supports nested/hierarchical data.</p>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-json">{
+ "studentId": 12345,
+ "firstName": "Emma",
+ "courses": ["ML", "Stats"]
+}</code></pre>
+            </div>
+
+            <h3>2.3 XML (Extensible Markup Language)</h3>
+            <p>Uses <b>custom tags</b> to define elements. Excellent for complex, hierarchical document storage.</p>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-xml">&lt;book&gt;
+ &lt;title&gt;Data Science 101&lt;/title&gt;
+ &lt;author&gt;Jane Smith&lt;/author&gt;
+&lt;/book&gt;</code></pre>
+            </div>
+
+            <h3>2.4 NetCDF (Network Common Data Form)</h3>
+            <p>
+                Self-describing, machine-independent format for <b>array-oriented scientific data</b>. 
+                Used extensively in climate, weather, and oceanography (multidimensional arrays like time, latitude, longitude).
+            </p>
+
+            <h3>2.5 Format Comparison</h3>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>CSV</th>
+                    <th>JSON</th>
+                    <th>XML</th>
+                    <th>NetCDF</th>
+                </tr>
+                <tr>
+                    <td><b>Structure</b></td>
+                    <td>Flat, Tabular</td>
+                    <td>Nested, Hierarchical</td>
+                    <td>Nested, Hierarchical</td>
+                    <td>Multidimensional Arrays</td>
+                </tr>
+                <tr>
+                    <td><b>Best for</b></td>
+                    <td>Simple Tables</td>
+                    <td>Web APIs, Config</td>
+                    <td>Documents</td>
+                    <td>Scientific Data</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- 3. DATASETS -->
+        <section id="datasets">
+            <h2>3. Introduction to Datasets</h2>
+            
+            <h3>3.1 Definitions</h3>
+            <ul>
+                <li><b>Rows (Data Points):</b> Individual instances or samples.</li>
+                <li><b>Columns (Features):</b> Characteristics or measurements of those instances.</li>
+            </ul>
+
+            <h3>3.2 Sources</h3>
+            <ul>
+                <li><b>Kaggle:</b> The major source. Thousands of datasets (Titanic, Fraud Detection).</li>
+                <li><b>Others:</b> UCI Repository, Google Dataset Search, World Bank.</li>
+            </ul>
+
+            <h3>3.3 Multimodal Datasets</h3>
+            <p>Data isn't just text. It can be:</p>
+            <ul>
+                <li><b>Images:</b> Pixel matrices (ImageNet).</li>
+                <li><b>Audio:</b> Waveforms/Spectrograms (Common Voice).</li>
+                <li><b>LILA BC:</b> A great example of a <b>wildlife image dataset</b> used for conservation biology (multimedia).</li>
+            </ul>
+        </section>
+
+        <!-- 4. PLATFORMS -->
+        <section id="platforms">
+            <h2>4. Platforms: Jupyter & Google Colab</h2>
+
+            <h3>4.1 Jupyter Notebooks (.ipynb)</h3>
+            <p>
+                Interactive environment for code, text, and plots. 
+                <code>.ipynb</code> files are actually JSON files containing code and metadata.
+            </p>
+
+            <h3>4.2 Why Google Colab?</h3>
+            <p>We will use Colab because it eliminates setup friction.</p>
+            <ul>
+                <li><b>No Installation:</b> Runs in the browser.</li>
+                <li><b>Free GPU/TPU:</b> Access hardware accelerators for ML training.</li>
+                <li><b>Pre-installed Libraries:</b> NumPy, Pandas, Scikit-learn are ready to use.</li>
+            </ul>
+        </section>
+
+        <!-- 5. DOWNLOADING -->
+        <section id="download">
+            <h2>5. Downloading Datasets in Colab</h2>
+            
+            <h3>Method A: Browser Upload</h3>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python">from google.colab import files
+uploaded = files.upload() # Opens file picker</code></pre>
+            </div>
+
+            <h3>Method B: Mounting Google Drive (Recommended)</h3>
+            <p>Best for large or persistent datasets.</p>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python">from google.colab import drive
+drive.mount('/content/drive')
+# Access files at: /content/drive/MyDrive/</code></pre>
+            </div>
+        </section>
+
+        <!-- 6. LIBRARIES -->
+        <section id="libraries">
+            <h2>6. Core Python Libraries</h2>
+            <p>These are the standard imports we will use throughout the course:</p>
+            
+            <table>
+                <tr>
+                    <th>Library</th>
+                    <th>Standard Import</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><b>NumPy</b></td>
+                    <td><code>import numpy as np</code></td>
+                    <td>Numerical computing, arrays, matrices.</td>
+                </tr>
+                <tr>
+                    <td><b>Pandas</b></td>
+                    <td><code>import pandas as pd</code></td>
+                    <td>Data cleaning, manipulation, DataFrames.</td>
+                </tr>
+                <tr>
+                    <td><b>Matplotlib</b></td>
+                    <td><code>import matplotlib.pyplot as plt</code></td>
+                    <td>Visualization and plotting.</td>
+                </tr>
+                <tr>
+                    <td><b>Scikit-learn</b></td>
+                    <td>(Specific modules)</td>
+                    <td>Machine Learning algorithms.</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- 7. COLAB INTERFACE -->
+        <section id="colab-ui">
+            <h2>7. Google Colab Interface Overview</h2>
+            <ul>
+                <li><b>Code Cells:</b> Write and execute Python (Play button or Shift+Enter).</li>
+                <li><b>Markdown Cells:</b> Write text/documentation (like this page).</li>
+                <li><b>Runtime Options:</b> Go to <i>Runtime > Change runtime type</i> to select GPU/TPU.</li>
+                <li><b>Installing Libraries:</b> Use <code>!pip install package_name</code>.</li>
+            </ul>
+        </section>
+
+        <!-- 8. ASSIGNMENT -->
+        <section id="assignment">
+            <div class="assignment-box">
+                <h3>📝 Exercises / Assignment</h3>
+                <p>These short exercises encourage exploration and preparation for the next session on NumPy.</p>
+
+                <div class="quiz-item">
+                    <label><b>1. Explore Formats:</b> Briefly describe a use-case for CSV, JSON, and NetCDF.</label>
+                    <textarea class="quiz-input" rows="2" placeholder="CSV for... JSON for..."></textarea>
+                </div>
+
+                <div class="quiz-item">
+                    <label><b>2. Visit Kaggle:</b> Find any dataset. Write down its Name, Rows, Columns, and Data Type.</label>
+                    <textarea class="quiz-input" rows="2" placeholder="Dataset Name: ..."></textarea>
+                </div>
+
+                <div class="quiz-item">
+                    <label><b>3. Colab Check:</b> Open a new Colab notebook, import numpy and pandas. Did it work?</label>
+                    <textarea class="quiz-input" rows="1" placeholder="Yes/No"></textarea>
+                </div>
+
+                <div class="quiz-item">
+                    <label><b>4. Prep:</b> Read the NumPy documentation (Basics) for the next session.</label>
+                    <textarea class="quiz-input" rows="1" placeholder="Done"></textarea>
+                </div>
+
+            </div>
+
+            <!-- Navigation -->
+            <div style="display: flex; justify-content: flex-end; margin-top: 2rem;">
+                <a href="session2.html" class="next-btn">
+                    Next: Session 2 (NumPy) <i data-feather="arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-csv.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-xml-doc.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>

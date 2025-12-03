@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 5: ML Theory - EDA Series</title>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Prism CSS (Syntax Highlighting) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- MathJax for rendering Math Formulas -->
+    <script type="text/javascript" id="MathJax-script" async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        /* Specific Styles for this theory-heavy page */
+        .math-box {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        [data-theme="dark"] .math-box {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        /* List Styling */
+        ul.styled-list li {
+            margin-bottom: 10px;
+            list-style-type: none;
+            position: relative;
+            padding-left: 25px;
+        }
+        ul.styled-list li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FIXED LOGOS -->
+    <img src="assets/images/nisb-logo.png" alt="NISB Logo" class="fixed-logo logo-left">
+    <img src="assets/images/cs-logo.png" alt="CS Logo" class="fixed-logo logo-right">
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-flex">
+            <a href="index.html" style="display: flex; align-items: center; gap: 8px;">
+                <i data-feather="arrow-left"></i> Back to Home
+            </a>
+            <button id="theme-toggle" class="theme-toggle-btn">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <!-- TITLE -->
+        <h1>Session 5: AI & Machine Learning Theory</h1>
+        <p style="font-size: 1.2rem; color: var(--text-muted);">
+            Understanding the concepts, categories, and mathematics behind the magic.
+        </p>
+
+        <!-- REFERENCES BOX -->
+        <div style="background: var(--code-bg); padding: 20px; border-left: 4px solid var(--accent-color); margin: 20px 0; border-radius: 4px;">
+            <b>📚 Google Cloud Reference Articles:</b><br>
+            <ul style="margin-top: 10px; padding-left: 20px;">
+                <li><a href="https://cloud.google.com/learn/what-is-artificial-intelligence" target="_blank">What is Artificial Intelligence?</a></li>
+                <li><a href="https://cloud.google.com/learn/what-is-machine-learning" target="_blank">What is Machine Learning?</a></li>
+                <li><a href="https://cloud.google.com/discover/what-is-supervised-learning" target="_blank">What is Supervised Learning?</a></li>
+                <li><a href="https://cloud.google.com/discover/what-is-unsupervised-learning" target="_blank">What is Unsupervised Learning?</a></li>
+                <li><a href="https://cloud.google.com/discover/what-is-reinforcement-learning" target="_blank">What is Reinforcement Learning?</a></li>
+            </ul>
+        </div>
+
+        <hr style="margin: 2rem 0; border: 0; border-top: 1px solid var(--border-color);">
+
+        <!-- TOC -->
+        <div class="toc">
+            <h3>📌 In this session:</h3>
+            <ul>
+                <li><a href="#ai">1. What Is Artificial Intelligence?</a></li>
+                <li><a href="#ml">2. What Is Machine Learning?</a></li>
+                <li><a href="#categories">3. Three Categories of Machine Learning</a></li>
+                <li><a href="#algorithms">4. Common Algorithms</a></li>
+                <li><a href="#math">5. Theory + Math (Additional Reading)</a></li>
+                <li><a href="#steps">6. Steps to Train a Model</a></li>
+                <li><a href="#linear">7. Linear Regression Code Walkthrough</a></li>
+                <li><a href="#history">8. Short History of Scikit-Learn</a></li>
+            </ul>
+        </div>
+
+        <!-- 1. AI -->
+        <section id="ai">
+            <h2>1. What Is Artificial Intelligence?</h2>
+            <p>
+                Artificial Intelligence (AI) is a broad branch of computer science comprised of systems or machines that mimic human intelligence to perform tasks and can "iteratively improve" themselves based on the information they collect.
+            </p>
+            <p>AI is the <b>umbrella term</b>. It covers everything from:</p>
+            <ul class="styled-list">
+                <li><b>Narrow AI:</b> Systems designed for a specific task (e.g., Siri, Alexa, Chess engines).</li>
+                <li><b>General AI:</b> Hypothetical systems with human-level cognition across many tasks.</li>
+            </ul>
+            <p>In simple terms: <b>AI is the science of making machines smart.</b></p>
+        </section>
+
+        <!-- 2. ML -->
+        <section id="ml">
+            <h2>2. What Is Machine Learning?</h2>
+            <p>
+                Machine Learning (ML) is a <b>subset of AI</b>. It is the study of computer algorithms that improve automatically through experience and by the use of data.
+            </p>
+            <p>
+                Unlike traditional programming, where you explicitly write rules (<code>if x > 5 then do y</code>), in Machine Learning, you feed the computer <b>data</b> and <b>answers</b>, and it figures out the rules by itself.
+            </p>
+            <blockquote style="border-left: 4px solid var(--text-muted); padding-left: 15px; font-style: italic; color: var(--text-muted); margin: 20px 0;">
+                "Machine Learning is the field of study that gives computers the ability to learn without being explicitly programmed." — Arthur Samuel (1959)
+            </blockquote>
+        </section>
+
+        <!-- 3. CATEGORIES -->
+        <section id="categories">
+            <h2>3. Three Categories of Machine Learning</h2>
+            <p>Machine learning is generally categorized by how the algorithm learns—specifically, what kind of feedback signal is available.</p>
+
+            <h3>A. Supervised Learning</h3>
+            <p>The model is trained on <b>labeled data</b>. The dataset includes both the input features ($X$) and the correct output/answer ($y$).</p>
+            <ul class="styled-list">
+                <li><b>Task:</b> Predict outcomes for new data.</li>
+                <li><b>Example:</b> Spam filtering (Input: Email text, Label: "Spam" or "Not Spam").</li>
+            </ul>
+
+            <h3>B. Unsupervised Learning</h3>
+            <p>The model is trained on <b>unlabeled data</b>. The system tries to learn the patterns and the structure from the data without any explicit feedback.</p>
+            <ul class="styled-list">
+                <li><b>Task:</b> Discover hidden structures, group similar data points.</li>
+                <li><b>Example:</b> Customer segmentation (Grouping customers by purchasing behavior without pre-defined groups).</li>
+            </ul>
+
+            <h3>C. Reinforcement Learning</h3>
+            <p>The model (agent) learns by interacting with an <b>environment</b>. It receives feedback in the form of <b>rewards</b> or <b>penalties</b>.</p>
+            <ul class="styled-list">
+                <li><b>Task:</b> Learn a series of actions to maximize reward.</li>
+                <li><b>Example:</b> A robot learning to walk, or an AI learning to play Mario.</li>
+            </ul>
+        </section>
+
+        <!-- 4. ALGORITHMS -->
+        <section id="algorithms">
+            <h2>4. Common Algorithms</h2>
+            
+            <h3>Supervised Algorithms</h3>
+            <ul class="styled-list">
+                <li><b>Linear Regression:</b> Predicting continuous values (e.g., House Price). Finds the best-fitting straight line.</li>
+                <li><b>Polynomial Regression:</b> Models non-linear relationships using polynomial terms (curves).</li>
+                <li><b>k-Nearest Neighbors (KNN):</b> Classifies a data point based on the majority class of its 'k' nearest neighbors.</li>
+                <li><b>Naive Bayes:</b> Probabilistic classifier based on Bayes' Theorem. Great for text.</li>
+                <li><b>Decision Trees:</b> Flowchart-like structure of tests and decisions.</li>
+            </ul>
+
+            <h3>Unsupervised Algorithms</h3>
+            <ul class="styled-list">
+                <li><b>Fuzzy Means (C-Means):</b> Data points can belong to more than one cluster with a degree of probability.</li>
+                <li><b>k-Means Clustering:</b> Partitions data into $k$ distinct clusters. Each point belongs to the nearest mean.</li>
+                <li><b>Hierarchical Clustering:</b> Builds a tree of clusters (dendrogram).</li>
+            </ul>
+        </section>
+
+        <!-- 5. THEORY & MATH -->
+        <section id="math">
+            <h2>5. Theory + Math (Additional Reading)</h2>
+
+            <h3>Linear Regression Math</h3>
+            <p>The goal is to find the line $y = mx + c$ that minimizes the error. We use the <b>Least Squares Method</b>:</p>
+            <div class="math-box">
+                $$ E = \sum_{i=1}^{n} (y_i - \hat{y}_i)^2 $$
+            </div>
+            <p>Where $y_i$ is the actual value and $\hat{y}_i$ is the predicted value.</p>
+
+            <h3>Naive Bayes Math</h3>
+            <p>Based on <b>Bayes' Theorem</b>. It assumes all features are independent.</p>
+            <div class="math-box">
+                $$ P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)} $$
+            </div>
+
+            <h3>k-Means Math</h3>
+            <p>The algorithm iteratively attempts to minimize the <b>Within-Cluster Sum of Squares (WCSS)</b>:</p>
+            <div class="math-box">
+                $$ \text{WCSS} = \sum_{i=1}^{k} \sum_{x \in C_i} ||x - \mu_i||^2 $$
+            </div>
+            <p>Where $\mu_i$ is the centroid of cluster $C_i$.</p>
+        </section>
+
+        <!-- 6. STEPS -->
+        <section id="steps">
+            <h2>6. Steps to Train a Machine Learning Model</h2>
+            <div class="assignment-box" style="padding: 20px;">
+                <ol>
+                    <li><b>Load the Data:</b> Import data from CSV, Database, or Cloud.</li>
+                    <li><b>Preprocess & Clean:</b> Handle missing values, remove noise, encode categorical variables.</li>
+                    <li><b>Split Data:</b> Divide into <b>Training Set</b> (to learn) and <b>Test Set</b> (to evaluate). (e.g., 80/20).</li>
+                    <li><b>Choose Model:</b> Select algorithm (Regression vs Classification).</li>
+                    <li><b>Train (Fit):</b> Feed the training data to the algorithm.</li>
+                    <li><b>Predict:</b> Use the trained model to predict outputs for the Test Set.</li>
+                    <li><b>Evaluate:</b> Compare predictions to actual values (Accuracy, MSE).</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 7. LINEAR REGRESSION CODE -->
+        <section id="linear">
+            <h2>7. Linear Regression — Code Walkthrough</h2>
+            <p>
+                Let's look at how Linear Regression works mathematically by implementing a simple version from scratch (without Scikit-learn yet).
+                <br>
+                <b>Goal:</b> Find $m$ (slope) and $c$ (intercept) for $y = mx + c$.
+            </p>
+
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# 1. Generate Dummy Data
+X = np.array([1, 2, 3, 4, 5])
+Y = np.array([2, 4, 5, 4, 5])
+
+# 2. Calculate Means
+mean_x = np.mean(X)
+mean_y = np.mean(Y)
+
+# 3. Calculate Slope (m) and Intercept (c)
+numerator = 0
+denominator = 0
+for i in range(len(X)):
+    numerator += (X[i] - mean_x) * (Y[i] - mean_y)
+    denominator += (X[i] - mean_x) ** 2
+
+m = numerator / denominator
+c = mean_y - (m * mean_x)
+
+print(f"Equation: y = {m:.2f}x + {c:.2f}")
+
+# 4. Predict
+Y_pred = m * X + c
+
+# 5. Visualize
+plt.scatter(X, Y, color='blue', label='Data Points')
+plt.plot(X, Y_pred, color='red', label='Regression Line')
+plt.legend()
+plt.show()</code></pre>
+            </div>
+            <p>
+                <b>Note:</b> In the real world, we <b>do not</b> write this manually. In the next session, we will use <b>Scikit-Learn</b> to do this in 3 lines.
+            </p>
+        </section>
+
+        <!-- 8. HISTORY -->
+        <section id="history">
+            <h2>8. Short History of Scikit-Learn</h2>
+            <ul class="styled-list">
+                <li><b>2007:</b> Started by <b>David Cournapeau</b> as a Google Summer of Code project.</li>
+                <li><b>2010:</b> First public release by INRIA (French Institute for Research in CS).</li>
+                <li><b>Name:</b> "Scikit" comes from "SciPy Toolkit".</li>
+                <li><b>Today:</b> The most popular machine learning library for Python.</li>
+            </ul>
+        </section>
+
+        <!-- Navigation -->
+        <div style="display: flex; justify-content: space-between; margin-top: 3rem;">
+            <a href="session4.html" class="next-btn">
+                <i data-feather="arrow-left"></i> Previous: Session 4
+            </a>
+            <a href="session6.html" class="next-btn">
+                Next: Session 6 (Scikit-Learn) <i data-feather="arrow-right"></i>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>

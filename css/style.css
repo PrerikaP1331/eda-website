@@ -1,0 +1,241 @@
+/* =========================================
+   1. CSS VARIABLES (THEMING)
+   ========================================= */
+:root {
+    /* LIGHT MODE */
+    --bg-color: #f8f9fc; /* Slightly off-white for less eye strain */
+    --text-color: #2d3748;
+    --text-muted: #718096;
+    --accent-color: #0056b3;
+    --accent-gradient: linear-gradient(135deg, #0056b3 0%, #004494 100%);
+    --code-bg: #ffffff;
+    --border-color: #e2e8f0;
+    --nav-bg: rgba(255, 255, 255, 0.8); /* Semi-transparent for glass effect */
+    --card-bg: #ffffff;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+    --shadow-hover: 0 10px 15px -3px rgba(0,0,0,0.1);
+    --radius: 12px;
+}
+
+[data-theme="dark"] {
+    /* DARK MODE */
+    --bg-color: #0f1115; /* distinct dark grey, not pitch black */
+    --text-color: #e2e8f0;
+    --text-muted: #a0aec0;
+    --accent-color: #a2cffe; /* The specific blue you liked */
+    --accent-gradient: linear-gradient(135deg, #a2cffe 0%, #63b3ed 100%);
+    --code-bg: #1a202c;
+    --border-color: #2d3748;
+    --nav-bg: rgba(26, 32, 44, 0.8);
+    --card-bg: #171923;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.5);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.4);
+    --shadow-hover: 0 10px 15px rgba(0,0,0,0.5);
+}
+
+/* =========================================
+   2. GLOBAL STYLES & TYPOGRAPHY
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.7;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+a:hover { opacity: 0.8; }
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* =========================================
+   3. MODERN GLASS HEADER
+   ========================================= */
+header {
+    background-color: var(--nav-bg);
+    backdrop-filter: blur(12px); /* The "Frosted Glass" effect */
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+    margin-bottom: 3rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.theme-toggle-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 20px; /* Pill shape */
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+.theme-toggle-btn:hover {
+    background-color: var(--border-color);
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   4. CONTENT CARDS & TYPOGRAPHY
+   ========================================= */
+h1 { font-size: 2.5rem; letter-spacing: -0.02em; margin-bottom: 1.5rem; color: var(--text-color); }
+h2 { font-size: 1.8rem; margin-top: 2.5rem; margin-bottom: 1rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.3rem; margin-top: 1.5rem; margin-bottom: 0.8rem; font-weight: 600; }
+
+/* Table of Contents Box */
+.toc {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 20px 25px;
+    border-radius: var(--radius);
+    margin-bottom: 3rem;
+    box-shadow: var(--shadow-sm);
+}
+.toc ul { list-style: none; padding-left: 0; }
+.toc li { margin-bottom: 0.6rem; padding-left: 10px; border-left: 2px solid transparent; }
+.toc li:hover { border-left: 2px solid var(--accent-color); }
+
+/* Assignment Box */
+.assignment-box {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 30px;
+    border-radius: var(--radius);
+    margin: 3rem 0;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.assignment-box:hover {
+    transform: translateY(-3px); /* Subtle lift effect */
+    box-shadow: var(--shadow-hover);
+}
+
+/* =========================================
+   5. CODE BLOCKS & BUTTONS
+   ========================================= */
+.code-container {
+    position: relative;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(4px);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.copy-btn:hover { background: var(--accent-color); color: white; border-color: var(--accent-color); }
+
+.toggle-sol-btn {
+    background: var(--accent-gradient);
+    color: white; /* Always white text on colored button */
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 30px; /* Pill shape */
+    margin-top: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+.toggle-sol-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
+
+/* Dark mode text adjustment for button if needed */
+[data-theme="dark"] .toggle-sol-btn {
+    color: #1a202c; /* Dark text on light blue button for readability */
+}
+
+.solution {
+    display: none;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border-color);
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   6. FIXED BRANDING LOGOS
+   ========================================= */
+.fixed-logo {
+    position: fixed;
+    bottom: 20px;
+    width: 100px; /* Adjust size as needed */
+    height: auto;
+    z-index: 9999;
+    
+    /* TRICK: Multiple drop-shadows to create a thick white stroke 
+       around the irregular shape of the transparent PNG */
+    filter: drop-shadow(0px 0px 1px #ffffff) 
+            drop-shadow(0px 0px 2px #ffffff) 
+            drop-shadow(0px 0px 3px #ffffff)
+            drop-shadow(0px 0px 4px #ffffff);
+            
+    opacity: 1; 
+    pointer-events: none;
+    transition: width 0.3s ease;
+}
+
+.logo-left {
+    left: 20px;
+}
+
+.logo-right {
+    right: 20px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .fixed-logo {
+        width: 60px;
+        bottom: 15px;
+        /* Reduce shadow slightly for smaller screens */
+        filter: drop-shadow(0px 0px 2px #ffffff); 
+    }
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDA & ML Course - Home</title>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Feather Icons (for nice UI icons) -->
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+
+    <!-- FIXED LOGOS -->
+    <img src="assets/images/nisb-logo.png" alt="NISB Logo" class="fixed-logo logo-left">
+    <img src="assets/images/cs-logo.png" alt="CS Logo" class="fixed-logo logo-right">
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-flex">
+            <a href="index.html" style="font-size: 1.5rem; display: flex; align-items: center; gap: 10px;">
+                <i data-feather="bar-chart-2"></i> EDA & ML Series
+            </a>
+            <button id="theme-toggle" class="theme-toggle-btn">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <section style="text-align: center; margin-bottom: 3rem;">
+            <h1 style="border: none; font-size: 3rem; margin-bottom: 0.5rem;">Exploratory Data Analysis</h1>
+            <h2 style="font-size: 1.5rem; color: var(--text-muted); font-weight: 400; margin-top: 0;">
+                A journey from Raw Data to Machine Learning
+            </h2>
+            <p style="max-width: 600px; margin: 0 auto; color: var(--text-color);">
+                Welcome to the NISB-CS Weekly Meetup Series on EDA & ML. <br>
+                Over 6 sessions, we will master the Python data stack, visualize complex datasets, 
+                and build predictive models.
+            </p>
+        </section>
+
+        <!-- Navigation Flowchart -->
+        <section class="assignment-box" style="background: var(--nav-bg); border: 1px solid var(--border-color);">
+            <h3 style="text-align: center; margin-bottom: 20px;">Course Roadmap</h3>
+            <p style="text-align: center; font-size: 0.9rem; color: var(--text-muted);">
+                Click on a session below to view materials.
+            </p>
+            
+            <!-- Mermaid Diagram Container -->
+            <div class="mermaid" style="display: flex; justify-content: center;">
+                %%{init: {
+                'theme': 'base', 
+                'themeVariables': { 
+                    'primaryColor': '#a2cffe', 
+                    'primaryTextColor': '#1a202c',
+                    'primaryBorderColor': '#a2cffe', 
+                    'lineColor': '#a2cffe',
+                    'secondaryColor': '#a2cffe',
+                    'tertiaryColor': '#fff'
+                }
+                }}%%
+                graph TD
+                    S1[<div style='padding:10px'><b>Session 1</b><br/>Data Basics & Formats<br/><small>Date: TBD</small></div>] 
+                    S2[<div style='padding:10px'><b>Session 2</b><br/>NumPy Arrays<br/><small>Date: TBD</small></div>]
+                    S3[<div style='padding:10px'><b>Session 3</b><br/>Pandas DataFrames<br/><small>Date: TBD</small></div>]
+                    S4[<div style='padding:10px'><b>Session 4</b><br/>Matplotlib Visualization<br/><small>Date: TBD</small></div>]
+                    S5[<div style='padding:10px'><b>Session 5</b><br/>ML Theory<br/><small>Date: TBD</small></div>]
+                    S6[<div style='padding:10px'><b>Session 6</b><br/>Scikit-Learn<br/><small>Date: TBD</small></div>]
+                    End[<div style='padding:10px'><b>What's Next?</b><br/>Roadmap & Resources</div>]
+
+                    %% Styling specific nodes to have rounded edges
+                    classDef default fill:#a2cffe,stroke:#a2cffe,color:#1a202c,rx:10,ry:10;
+
+                    %% Links to pages
+                    click S1 "session1.html" "Go to Session 1"
+                    click S2 "session2.html" "Go to Session 2"
+                    click S3 "session3.html" "Go to Session 3"
+                    click S4 "session4.html" "Go to Session 4"
+                    click S5 "session5.html" "Go to Session 5"
+                    click S6 "session6.html" "Go to Session 6"
+                    click End "next.html" "Go to Roadmap"
+
+                    %% Arrows
+                    S1 --> S2
+                    S2 --> S3
+                    S3 --> S4
+                    S4 --> S5
+                    S5 --> S6
+                    S6 --> End
+            </div>
+        </section>
+
+        <!-- Prerequisites -->
+        <section style="margin-top: 3rem;">
+            <h3><i data-feather="settings" style="width: 20px;"></i> Prerequisites</h3>
+            <ul style="list-style: none; padding-left: 0;">
+                <li style="margin-bottom: 10px; display: flex; align-items: start; gap: 10px;">
+                    <i data-feather="check-circle" style="color: green; width: 18px;"></i>
+                    <span><b>Google Account:</b> We will primarily use Google Colab. No installation required.</span>
+                </li>
+                <li style="margin-bottom: 10px; display: flex; align-items: start; gap: 10px;">
+                    <i data-feather="check-circle" style="color: green; width: 18px;"></i>
+                    <span><b>Basic Python:</b> Understanding variables, loops, and functions is helpful but not strictly required.</span>
+                </li>
+            </ul>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    
+    <!-- Initialize Feather Icons -->
+    <script>
+        feather.replace();
+    </script>
+
+    <!-- Mermaid JS for Flowchart -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+
+</body>
+</html>

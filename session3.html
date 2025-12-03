@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 3: Pandas - EDA Series</title>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Prism CSS (Syntax Highlighting) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+        /* Tweak Table Styling for better readability */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 20px 0;
+            font-size: 0.95rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+        th {
+            background-color: var(--code-bg);
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        tr:last-child td { border-bottom: none; }
+        
+        /* Quiz Styling */
+        .quiz-item {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+        .quiz-input {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            width: 150px;
+            margin-right: 10px;
+            font-size: 1rem;
+        }
+        .quiz-check-btn {
+            background-color: var(--text-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .quiz-check-btn:hover { opacity: 0.8; }
+        .result-msg { font-weight: bold; margin-left: 10px; }
+        .correct { color: #2ecc71; }
+        .wrong { color: #e74c3c; }
+    </style>
+</head>
+<body>
+
+    <!-- FIXED LOGOS -->
+    <img src="assets/images/nisb-logo.png" alt="NISB Logo" class="fixed-logo logo-left">
+    <img src="assets/images/cs-logo.png" alt="CS Logo" class="fixed-logo logo-right">
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-flex">
+            <a href="index.html" style="display: flex; align-items: center; gap: 8px;">
+                <i data-feather="arrow-left"></i> Back to Home
+            </a>
+            <button id="theme-toggle" class="theme-toggle-btn">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <!-- TITLE -->
+        <h1>Session 3: Pandas & Data Cleaning</h1>
+        <p style="font-size: 1.2rem; color: var(--text-muted);">
+            Introduction to Pandas, DataFrames, and Data Cleaning for Machine Learning.
+        </p>
+
+        <div style="background: var(--code-bg); padding: 15px; border-left: 4px solid var(--accent-color); margin: 20px 0; border-radius: 4px;">
+            <b>📚 Reference:</b> You should refer to the <a href="https://pandas.pydata.org/docs/user_guide/index.html" target="_blank">Pandas Documentation</a> at any time whatever is needed to quickly sort things out.
+        </div>
+
+        <hr style="margin: 2rem 0; border: 0; border-top: 1px solid var(--border-color);">
+
+        <!-- TOC -->
+        <div class="toc">
+            <h3>📌 In this session:</h3>
+            <ul>
+                <li><a href="#intro">1. Introduction to Pandas</a></li>
+                <li><a href="#structures">2. Data Structures (Series vs DataFrame)</a></li>
+                <li><a href="#loading">3. Loading and Inspecting DataFrames</a></li>
+                <li><a href="#accessing">4. Accessing Data by Index and Label</a></li>
+                <li><a href="#columns">5. Accessing Columns (Bracket vs Dot)</a></li>
+                <li><a href="#filtering">6. Filtering and Querying Data</a></li>
+                <li><a href="#updating">7. Updating and Modifying Data</a></li>
+                <li><a href="#transform">8. Data Transformation ('apply' & lambda)</a></li>
+                <li><a href="#manipulating">9. Manipulating Columns (Insert, Drop, Rename)</a></li>
+                <li><a href="#combining">10. Combining DataFrames (Merge & Concat)</a></li>
+                <li><a href="#nulls">11. Handling Null Values</a></li>
+                <li><a href="#grouping">12. Grouping Data</a></li>
+                <li><a href="#assignment">13. Assignment (Titanic Quiz)</a></li>
+            </ul>
+        </div>
+
+        <!-- 1. INTRO -->
+        <section id="intro">
+            <h2>1. Introduction to Pandas and Data Cleaning for ML</h2>
+            <p>
+                Data science is fundamentally about data, but in real-world scenarios, the data you encounter is often <b>huge (massive amounts)</b> and <b>not immediately usable</b>. 
+                Since Machine Learning (ML) is the future, knowing Pandas is a prerequisite for getting started.
+            </p>
+            <p>
+                Pandas is an <b>open-source Python library</b> that provides data structures and functions designed to help you <b>clean, structure, and analyze</b> your data. 
+                It is the preferred library for data manipulation tasks.
+            </p>
+            <p>
+                Before feeding data into ML algorithms, you must address noise and irregularities. Pandas helps by performing common tasks like calculating <b>mean, median, standard deviation, and variance</b>.
+            </p>
+            <p>
+                We take a dataset, which is essentially a table. In ML terminology:
+            </p>
+            <ul>
+                <li><b>Columns</b> contain descriptive attributes.</li>
+                <li><b>Rows</b> represent individual data entries.</li>
+            </ul>
+        </section>
+
+        <!-- 2. STRUCTURES -->
+        <section id="structures">
+            <h2>2. Pandas Data Structures: Series and DataFrames</h2>
+            <p>Pandas provides two primary data structures: <b>Series</b> (1D arrays) and <b>DataFrames</b> (2D tables).</p>
+
+            <h3>Series</h3>
+            <p>
+                A Series is a simple <b>1D array</b> that holds one dimension of data. While you could use a standard Python list, 
+                a Series provides extra functionalities needed for ML, such as <code>mean</code> and <code>sum</code>.
+            </p>
+
+            <h3>DataFrame</h3>
+            <p>
+                A DataFrame is the structure you will use most often. It can be thought of as a <b>table with extra functionalities</b> like filtering, analyzing, and manipulation.
+            </p>
+
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>DataFrame</th>
+                    <th>2D Array (NumPy)</th>
+                </tr>
+                <tr>
+                    <td><b>Structure</b></td>
+                    <td>Table / CSV / Spreadsheet format.</td>
+                    <td>Simple array structure.</td>
+                </tr>
+                <tr>
+                    <td><b>Data Types</b></td>
+                    <td><b>Heterogeneous</b>: Columns can be of different data types (strings, integers, floats).</td>
+                    <td><b>Homogeneous</b>: Holds only one data type.</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- 3. LOADING -->
+        <section id="loading">
+            <h2>3. Loading and Inspecting DataFrames</h2>
+            <p>To begin, you must import the library, typically using the alias <code>pd</code>:</p>
+            
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python">import pandas as pd</code></pre>
+            </div>
+
+            <h3>3.1 Reading from Files</h3>
+            <table>
+                <tr>
+                    <th>Function</th>
+                    <th>Purpose</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><code>pd.read_csv()</code></td>
+                    <td>Read data from a CSV file.</td>
+                    <td><code>data = pd.read_csv('file.csv')</code></td>
+                </tr>
+                <tr>
+                    <td><code>pd.read_excel()</code></td>
+                    <td>Read data from an Excel file.</td>
+                    <td><code>data = pd.read_excel('file.xlsx')</code></td>
+                </tr>
+                <tr>
+                    <td><code>pd.read_parquet()</code></td>
+                    <td>Read data from a Parquet file.</td>
+                    <td>(Optimized for large datasets)</td>
+                </tr>
+            </table>
+            <p>
+                <b>Note on Large Datasets:</b> While CSV and Excel are commonly used in small projects, they are <b>not efficient for large datasets</b>. 
+                For large-scale data science, formats like <b>Parquet</b> and <b>Feather</b> are optimized for size and performance.
+            </p>
+
+            <h3>3.2 Viewing Data</h3>
+            <table>
+                <tr>
+                    <th>Function</th>
+                    <th>Purpose</th>
+                    <th>Code Example</th>
+                </tr>
+                <tr>
+                    <td><code>df.head(n)</code></td>
+                    <td>Displays the <b>first</b> n rows (default 5).</td>
+                    <td><code>obesity_data.head(3)</code></td>
+                </tr>
+                <tr>
+                    <td><code>df.tail(n)</code></td>
+                    <td>Displays the <b>last</b> n rows.</td>
+                    <td><code>obesity_data.tail(15)</code></td>
+                </tr>
+                <tr>
+                    <td><code>df.sample(n)</code></td>
+                    <td>Returns a <b>random subset</b> of n rows.</td>
+                    <td><code>obesity_data.sample(10)</code></td>
+                </tr>
+            </table>
+            <div class="code-container">
+                <pre><code class="language-python"># Generates the same 10 random rows every time
+obesity_data.sample(n=10, random_state=29)</code></pre>
+            </div>
+
+            <h3>3.3 DataFrame Attributes</h3>
+            <table>
+                <tr>
+                    <th>Attribute</th>
+                    <th>Description</th>
+                    <th>Output Type</th>
+                </tr>
+                <tr>
+                    <td><code>df.shape</code></td>
+                    <td>Dimensionality (rows, columns).</td>
+                    <td>Tuple</td>
+                </tr>
+                <tr>
+                    <td><code>df.size</code></td>
+                    <td>Total number of elements (rows × cols).</td>
+                    <td>Integer</td>
+                </tr>
+                <tr>
+                    <td><code>df.columns</code></td>
+                    <td>Names of the columns.</td>
+                    <td>Index/List</td>
+                </tr>
+                <tr>
+                    <td><code>df.index</code></td>
+                    <td>Range of the row labels.</td>
+                    <td>Index/List</td>
+                </tr>
+            </table>
+
+            <h3>3.4 Getting Descriptive Statistics</h3>
+            <ul>
+                <li><b><code>df.describe()</code></b>: Returns common statistics (count, mean, std, min, max, percentiles).</li>
+                <li><b><code>df.info()</code></b>: Shows data types (<code>dtype</code>) and count of non-null values.</li>
+            </ul>
+        </section>
+
+        <!-- 4. ACCESSING -->
+        <section id="accessing">
+            <h2>4. Accessing Data by Index and Label</h2>
+
+            <h3>4.1 Label-Based Indexing (`loc`)</h3>
+            <p>Accesses a group of rows and columns by <b>labels</b>. The stopping value is <b>inclusive</b>.</p>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python"># Access element at row 0, column 'Age'
+obesity_data.loc[0, 'Age'] 
+
+# Access rows 0 through 10 (inclusive) for specific columns
+obesity_data.loc[0:10, ['Age', 'Height', 'Weight']]</code></pre>
+            </div>
+
+            <h3>4.2 Integer Location-Based Indexing (`iloc`)</h3>
+            <p>Accesses data using <b>integer positions</b>. The stopping value is <b>not inclusive</b>.</p>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python"># Access rows 0 through 9 (index 10 is excluded) for the first column
+obesity_data.iloc[0:10, 0]</code></pre>
+            </div>
+
+            <h3>4.3 Single Value Access (`at`, `iat`)</h3>
+            <p>Optimized for accessing a single scalar value. Faster than loc/iloc.</p>
+            <ul>
+                <li><code>at</code>: Label-based.</li>
+                <li><code>iat</code>: Integer-based.</li>
+            </ul>
+        </section>
+
+        <!-- 5. COLUMNS -->
+        <section id="columns">
+            <h2>5. Accessing Columns: Bracket and Dot Notation</h2>
+            
+            <p><b>1. Bracket Notation (Recommended):</b></p>
+            <div class="code-container">
+                <pre><code class="language-python">obesity_data['Age']
+obesity_data[['Height', 'Weight']] # Multiple columns</code></pre>
+            </div>
+            
+            <p><b>2. Dot Notation:</b></p>
+            <div class="code-container">
+                <pre><code class="language-python">obesity_data.Age</code></pre>
+            </div>
+            <p><i>Disadvantage: Fails if the column name has spaces.</i></p>
+        </section>
+
+        <!-- 6. FILTERING -->
+        <section id="filtering">
+            <h2>6. Filtering and Querying Data</h2>
+            
+            <h3>6.1 Boolean Indexing</h3>
+            <p>Filtering is usually performed using label-based indexing where conditions generate a Boolean Series.</p>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python"># Filter: Retrieve all rows where Height is greater than 1.0
+obesity_data[obesity_data['Height'] > 1.0]
+
+# Multiple Conditions (Use parentheses and & / |)
+obesity_data[(obesity_data['Weight'] < 50) & (obesity_data['Obesity Type'] == 'Normal Weight')]</code></pre>
+            </div>
+
+            <h3>6.2 Using Regular Expressions (Regex)</h3>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python"># Check for rows where 'Obesity Category' contains 'normal'
+obesity_data[obesity_data['Obesity Category'].str.contains('normal')]</code></pre>
+            </div>
+        </section>
+
+        <!-- 7. UPDATING -->
+        <section id="updating">
+            <h2>7. Updating and Modifying Data</h2>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python"># Update a single value
+obesity_data.loc[0, 'Age'] = 22
+
+# Update an entire column
+obesity_data['Smoke'] = 'Yes'</code></pre>
+            </div>
+        </section>
+
+        <!-- 8. TRANSFORMATION -->
+        <section id="transform">
+            <h2>8. Data Transformation (`apply` and Lambda)</h2>
+            
+            <h3>8.1 Applying Transformations</h3>
+            <p><code>.apply()</code> does not change the original DataFrame by default; you must assign it back.</p>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python">def increment_age(x):
+    return x + 5
+
+obesity_data['Age'] = obesity_data['Age'].apply(increment_age)</code></pre>
+            </div>
+
+            <h3>8.2 Using Lambda Functions</h3>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python">obesity_data['Age'] = obesity_data['Age'].apply(lambda x: x - 5)</code></pre>
+            </div>
+
+            <h3>8.3 Vectorized Transformation (`np.where`)</h3>
+            <p>More efficient for simple conditional logic.</p>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python">import numpy as np
+obesity_data['New Age Category'] = np.where(obesity_data['Age'] < 25, 'Young', 'Old')</code></pre>
+            </div>
+        </section>
+
+        <!-- 9. MANIPULATING -->
+        <section id="manipulating">
+            <h2>9. Manipulating Columns</h2>
+            
+            <h3>Adding & Inserting</h3>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python"># Add new column
+obesity_data['BMI'] = obesity_data['Weight'] / (obesity_data['Height'] ** 2)
+
+# Insert at specific location
+obesity_data.insert(loc=2, column='BMI_Static', value=20)</code></pre>
+            </div>
+
+            <h3>Dropping & Renaming</h3>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python"># Drop columns (inplace=True modifies original)
+obesity_data.drop(columns=['BMI_Static'], inplace=True)
+
+# Rename columns
+obesity_data.rename(columns={'Obesity Category': 'Category'}, inplace=True)</code></pre>
+            </div>
+        </section>
+
+        <!-- 10. COMBINING -->
+        <section id="combining">
+            <h2>10. Combining DataFrames</h2>
+            
+            <h3>Merging (`pd.merge`)</h3>
+            <p>Similar to SQL joins (Inner, Outer, Left, Right).</p>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python">pd.merge(df1, df2, how='inner', on='ID')</code></pre>
+            </div>
+
+            <h3>Concatenating (`pd.concat`)</h3>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python"># Vertical Stacking
+pd.concat([df1, df2], axis=0, ignore_index=True)
+
+# Horizontal Stacking
+pd.concat([df1, df2], axis=1)</code></pre>
+            </div>
+        </section>
+
+        <!-- 11. NULL VALUES -->
+        <section id="nulls">
+            <h2>11. Handling Null Values</h2>
+            <p>Missing data is represented as <code>NaN</code>.</p>
+            
+            <h3>Detecting</h3>
+            <p><code>isna()</code> returns True where values are missing.</p>
+            
+            <h3>Filling (Imputation)</h3>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python"># Fill with Mean
+mean_age = obesity_data['Age'].mean()
+obesity_data['Age'] = obesity_data['Age'].fillna(mean_age)</code></pre>
+            </div>
+
+            <h3>Dropping</h3>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python"># Drop rows with ANY null value
+obesity_data.dropna(inplace=True)</code></pre>
+            </div>
+        </section>
+
+        <!-- 12. GROUPING -->
+        <section id="grouping">
+            <h2>12. Grouping Data (`groupby`)</h2>
+            <p>Allows you to group rows and perform aggregate calculations.</p>
+            <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre><code class="language-python">gender_groups = obesity_data.groupby('Gender')
+gender_groups['Height'].mean()</code></pre>
+            </div>
+        </section>
+
+        <!-- 13. ASSIGNMENT -->
+        <section id="assignment">
+            <div class="assignment-box">
+                <h3>📝 Assignment: The Titanic Dataset</h3>
+                <p>
+                    Use the concepts learned in this session to clean and analyze the famous <b>Titanic Dataset</b>.
+                </p>
+                <p>
+                    <a href="https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv" download class="next-btn" style="display:inline-block; margin-bottom:15px; background: var(--accent-color); color:white; padding: 10px 20px; border-radius: 20px;">
+                        <i data-feather="download"></i> Download titanic.csv
+                    </a>
+                </p>
+                <p><b>Instructions:</b> Load this CSV into Colab/Jupyter, perform the analysis, and check your answers below.</p>
+
+                <!-- QUIZ COMPONENT -->
+                <div id="quiz-container">
+                    
+                    <!-- Q1 -->
+                    <div class="quiz-item">
+                        <label><b>1. How many rows are in the dataset?</b></label><br>
+                        <input type="number" id="q1" class="quiz-input" placeholder="e.g. 100">
+                        <button onclick="checkAnswer('q1', 891)" class="quiz-check-btn">Check</button>
+                        <span id="res-q1" class="result-msg"></span>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="quiz-item">
+                        <label><b>2. How many columns are there?</b></label><br>
+                        <input type="number" id="q2" class="quiz-input" placeholder="...">
+                        <button onclick="checkAnswer('q2', 12)" class="quiz-check-btn">Check</button>
+                        <span id="res-q2" class="result-msg"></span>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="quiz-item">
+                        <label><b>3. What is the Mean Age?</b> (Round to 2 decimal places, e.g. 25.50)</label><br>
+                        <input type="number" id="q3" class="quiz-input" placeholder="00.00">
+                        <button onclick="checkAnswer('q3', 29.70, 0.1)" class="quiz-check-btn">Check</button>
+                        <span id="res-q3" class="result-msg"></span>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="quiz-item">
+                        <label><b>4. How many missing (null) values are in the 'Cabin' column?</b></label><br>
+                        <input type="number" id="q4" class="quiz-input">
+                        <button onclick="checkAnswer('q4', 687)" class="quiz-check-btn">Check</button>
+                        <span id="res-q4" class="result-msg"></span>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="quiz-item">
+                        <label><b>5. What is the Mean Fare for Pclass 1?</b> (Round to 2 decimals)</label><br>
+                        <input type="number" id="q5" class="quiz-input">
+                        <button onclick="checkAnswer('q5', 84.15, 0.1)" class="quiz-check-btn">Check</button>
+                        <span id="res-q5" class="result-msg"></span>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="quiz-item">
+                        <label><b>6. How many people survived in total?</b></label><br>
+                        <input type="number" id="q6" class="quiz-input">
+                        <button onclick="checkAnswer('q6', 342)" class="quiz-check-btn">Check</button>
+                        <span id="res-q6" class="result-msg"></span>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="quiz-item">
+                        <label><b>7. How many 'male' passengers are in the dataset?</b></label><br>
+                        <input type="number" id="q7" class="quiz-input">
+                        <button onclick="checkAnswer('q7', 577)" class="quiz-check-btn">Check</button>
+                        <span id="res-q7" class="result-msg"></span>
+                    </div>
+
+                </div>
+                <!-- END QUIZ -->
+
+                <button id="btn-sol3" class="toggle-sol-btn" onclick="toggleSolution('sol3')">Show Code Solutions</button>
+                
+                <div id="sol3" class="solution">
+                    <p><b>Solution Code:</b></p>
+                    <div class="code-container">
+                        <pre><code class="language-python">import pandas as pd
+
+# Load
+df = pd.read_csv('titanic.csv')
+
+# Q1 & Q2
+print(df.shape)  # (891, 12)
+
+# Q3: Mean Age
+print(df['Age'].mean()) # 29.699... -> 29.70
+
+# Q4: Nulls in Cabin
+print(df['Cabin'].isna().sum()) # 687
+
+# Q5: Mean Fare for Pclass 1 (Grouping or Filtering)
+print(df[df['Pclass'] == 1]['Fare'].mean()) # 84.15
+
+# Q6: Survived Count
+print(df['Survived'].sum()) # 342
+
+# Q7: Count of Males
+print(df['Sex'].value_counts()) # male: 577</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+                <a href="session2.html" class="next-btn">
+                    <i data-feather="arrow-left"></i> Previous: Session 2
+                </a>
+                <a href="session4.html" class="next-btn">
+                    Next: Session 4 (Matplotlib) <i data-feather="arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        feather.replace();
+
+        // Quiz Logic specific to this page
+        function checkAnswer(id, correctVal, tolerance = 0) {
+            const userVal = parseFloat(document.getElementById(id).value);
+            const msgSpan = document.getElementById('res-' + id);
+            
+            if (isNaN(userVal)) {
+                msgSpan.innerText = "Please enter a number.";
+                msgSpan.className = "result-msg wrong";
+                return;
+            }
+
+            // Check with tolerance for floats
+            if (Math.abs(userVal - correctVal) <= tolerance) {
+                msgSpan.innerText = "✅ Correct!";
+                msgSpan.className = "result-msg correct";
+            } else {
+                msgSpan.innerText = "❌ Try again.";
+                msgSpan.className = "result-msg wrong";
+            }
+        }
+    </script>
+</body>
+</html>

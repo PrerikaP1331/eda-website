@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's Next? - EDA Series</title>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+        /* Specific styles for this page */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 12px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent-color);
+        }
+        .info-card h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 20px 0;
+            font-size: 0.95rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow-sm);
+        }
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+        th {
+            background-color: var(--nav-bg);
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        tr:last-child td { border-bottom: none; }
+    </style>
+</head>
+<body>
+
+    <!-- FIXED LOGOS -->
+    <img src="assets/images/nisb-logo.png" alt="NISB Logo" class="fixed-logo logo-left">
+    <img src="assets/images/cs-logo.png" alt="CS Logo" class="fixed-logo logo-right">
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-flex">
+            <a href="index.html" style="display: flex; align-items: center; gap: 8px;">
+                <i data-feather="arrow-left"></i> Back to Home
+            </a>
+            <button id="theme-toggle" class="theme-toggle-btn">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <!-- TITLE -->
+        <section style="text-align: center; margin-bottom: 3rem;">
+            <h1>The Road Ahead 🚀</h1>
+            <p style="font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin: 0 auto;">
+                You have mastered the basics of Python Data Science. <br>
+                Here is your roadmap to becoming a full-stack Data Scientist.
+            </p>
+        </section>
+
+        <!-- ROADMAP FLOWCHART -->
+        <section style="margin-bottom: 4rem;">
+            <div class="mermaid" style="display: flex; justify-content: center;">
+                %%{init: {
+                  'theme': 'base', 
+                  'themeVariables': { 
+                    'primaryColor': '#a2cffe', 
+                    'primaryTextColor': '#1a202c',
+                    'primaryBorderColor': '#a2cffe', 
+                    'lineColor': '#a2cffe',
+                    'edgeLabelBackground':'#ffffff'
+                  }
+                }}%%
+                graph LR
+                    A[<b>Completed</b><br/>EDA & Classical ML] --> B[<b>Step 2</b><br/>Deep Learning]
+                    B --> C[<b>Step 3</b><br/>Specialized Domains]
+                    C --> D[<b>Step 4</b><br/>MLOps & Deployment]
+
+                    %% Styling
+                    classDef default fill:#a2cffe,stroke:#a2cffe,color:#1a202c,rx:10,ry:10;
+                    classDef completed fill:#48bb78,stroke:#48bb78,color:#fff;
+                    class A completed;
+            </div>
+        </section>
+
+        <hr style="margin: 2rem 0; border: 0; border-top: 1px solid var(--border-color);">
+
+        <!-- TOPICS TO EXPLORE -->
+        <section>
+            <h2>Key Topics to Explore Next</h2>
+            <div class="card-grid">
+                
+                <!-- Deep Learning -->
+                <div class="info-card">
+                    <h3><i data-feather="cpu"></i> Deep Learning</h3>
+                    <p>Learn how to mimic the human brain using Neural Networks.</p>
+                    <p><b>Libraries:</b> PyTorch, TensorFlow, Keras.</p>
+                    <p><b>Applications:</b> ChatGPT, MidJourney, Self-driving cars.</p>
+                </div>
+
+                <!-- NLP -->
+                <div class="info-card">
+                    <h3><i data-feather="message-square"></i> NLP</h3>
+                    <p>Teaching computers to understand and generate human language.</p>
+                    <p><b>Tools:</b> Hugging Face (Transformers), SpaCy.</p>
+                    <p><b>Projects:</b> Translation, Resume Parsers, Chatbots.</p>
+                </div>
+
+                <!-- Computer Vision -->
+                <div class="info-card">
+                    <h3><i data-feather="eye"></i> Computer Vision</h3>
+                    <p>Teaching computers to "see" images and video.</p>
+                    <p><b>Tools:</b> OpenCV, YOLO (Object Detection).</p>
+                    <p><b>Projects:</b> Face ID, Medical X-Ray analysis.</p>
+                </div>
+
+                <!-- MLOps -->
+                <div class="info-card">
+                    <h3><i data-feather="server"></i> MLOps & Deployment</h3>
+                    <p>Don't leave models in notebooks. Deploy them as apps.</p>
+                    <p><b>Tools:</b> Streamlit, Docker, FastAPI.</p>
+                    <p><b>Goal:</b> Create a URL your friends can use.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- RESOURCES -->
+        <section>
+            <h2>Recommended Free Resources</h2>
+            <table>
+                <tr>
+                    <th>Resource</th>
+                    <th>Description</th>
+                    <th>Best For</th>
+                </tr>
+                <tr>
+                    <td><a href="https://www.kaggle.com/learn" target="_blank">Kaggle Learn</a></td>
+                    <td>Bite-sized, interactive courses with code.</td>
+                    <td><b>Practice</b></td>
+                </tr>
+                <tr>
+                    <td><a href="https://course.fast.ai/" target="_blank">Fast.ai</a></td>
+                    <td>"Deep Learning for Coders" – Practical, top-down learning.</td>
+                    <td><b>Deep Learning</b></td>
+                </tr>
+                <tr>
+                    <td><a href="https://www.coursera.org/specializations/machine-learning-introduction" target="_blank">Coursera (Andrew Ng)</a></td>
+                    <td>The most famous ML course. Very theoretical and solid.</td>
+                    <td><b>Theory</b></td>
+                </tr>
+                <tr>
+                    <td><a href="https://huggingface.co/learn/nlp-course" target="_blank">Hugging Face Course</a></td>
+                    <td>The best place to learn Transformers.</td>
+                    <td><b>NLP</b></td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- PROJECT IDEAS -->
+        <section>
+            <h2>Portfolio Project Ideas</h2>
+            <p>Don't just watch videos. Build these to really learn.</p>
+            
+            <div class="assignment-box" style="margin-top: 1rem;">
+                <ul style="padding-left: 20px; line-height: 1.8;">
+                    <li style="margin-bottom: 15px;">
+                        <b>The "End-to-End" Project:</b> Scrape data (e.g., job postings), clean it, train a salary predictor, and build a <b>Streamlit</b> app.
+                    </li>
+                    <li style="margin-bottom: 15px;">
+                        <b>The "Vision" Project:</b> Download an X-ray dataset (Pneumonia vs Normal) and train a CNN to classify them.
+                    </li>
+                    <li>
+                        <b>The "NLP" Project:</b> Scrape movie reviews and build a Sentiment Classifier (Positive/Negative).
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- COMPETITIONS -->
+        <section>
+            <h2>Where to Compete? (Beyond Kaggle)</h2>
+            <ul>
+                <li><b>DrivenData:</b> Competitions for social good (e.g., water conservation).</li>
+                <li><b>Zindi:</b> Focuses on African datasets and challenges.</li>
+                <li><b>MachineHack:</b> Great for smaller, weekend-long hackathons.</li>
+            </ul>
+        </section>
+
+        <!-- FINAL WORDS -->
+        <section style="margin-top: 4rem; text-align: center; padding: 40px; background: var(--nav-bg); border-radius: 12px;">
+            <i data-feather="compass" style="width: 40px; height: 40px; color: var(--accent-color); margin-bottom: 10px;"></i>
+            <h3 style="margin-top: 0;">Final Words</h3>
+            <p style="font-style: italic; max-width: 600px; margin: 0 auto; color: var(--text-muted);">
+                "Data Science is not a destination; it's a journey. The tools will change (yesterday it was Caffe, today it's PyTorch), 
+                but the skill of asking the right questions and finding answers in data will always be valuable. Keep coding, keep exploring!"
+            </p>
+            <br>
+            <a href="index.html" class="next-btn" style="display: inline-block; background: var(--accent-color); color: white; border-radius: 20px; padding: 10px 25px;">
+                Return Home
+            </a>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script>
+        feather.replace();
+    </script>
+    <!-- Mermaid JS -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+</body>
+</html>
